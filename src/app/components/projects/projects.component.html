@@ -1,0 +1,27 @@
+<section id="projects" class="projects">
+  <div class="container">
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">Some of my recent work</p>
+    
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let project of projects">
+        <div class="project-image">
+          <div class="project-img-placeholder">
+            <i [class]="project.icon"></i>
+          </div>
+          <div class="project-overlay">
+            <a href="#" class="project-link" aria-label="View Project"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="project-link" aria-label="View Code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          <div class="project-tags">
+            <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

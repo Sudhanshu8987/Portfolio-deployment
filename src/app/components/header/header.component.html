@@ -1,0 +1,27 @@
+<nav class="navbar" [class.nav-open]="isMenuOpen">
+  <div class="nav-container">
+    <a routerLink="/" class="nav-logo" (click)="closeMenu()">Portfolio</a>
+    <ul class="nav-menu" [class.active]="isMenuOpen">
+      <li class="nav-item">
+        <a routerLink="/" fragment="home" class="nav-link" (click)="closeMenu()">Home</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/about" fragment="about" class="nav-link" (click)="closeMenu()">About</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/skills" fragment="skills" class="nav-link" (click)="closeMenu()">Skills</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/projects" fragment="projects" class="nav-link" (click)="closeMenu()">Projects</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/contact" fragment="contact" class="nav-link" (click)="closeMenu()">Contact</a>
+      </li>
+    </ul>
+    <div class="hamburger" (click)="toggleMenu()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+</nav>

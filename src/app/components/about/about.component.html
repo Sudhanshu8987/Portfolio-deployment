@@ -1,0 +1,24 @@
+<section id="about" class="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <div class="about-image">
+        <div class="about-img-placeholder">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>Who am I?</h3>
+        <p>I'm a passionate developer with expertise in creating modern web applications and digital solutions. With a strong foundation in programming and design, I bring ideas to life through clean, efficient code.</p>
+        <p>My journey in tech started with a curiosity about how things work, which evolved into a career building innovative solutions that make a difference. I'm constantly learning and adapting to new technologies to stay at the forefront of the industry.</p>
+        <div class="about-stats">
+          <div class="stat-item" *ngFor="let stat of stats">
+            <h4 class="stat-number">{{ stat.number }}</h4>
+            <p class="stat-label">{{ stat.label }}</p>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Let's Connect</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+<section id="contact" class="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">Let's work together on your next project</p>
+    
+    <div class="contact-content">
+      <div class="contact-info">
+        <h3>Let's Connect</h3>
+        <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+        
+        <div class="contact-details">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>Sudhanshukumar8987&#64;gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Noida,India</span>
+          </div>
+        </div>
+        
+        <div class="contact-social">
+          <a href="https://github.com/sudhanshukumar8987" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/sudhanshukumar8987" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="https://twitter.com/sudhanshukumar8987" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.instagram.com/sudhanshukumar8987" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <input type="text" formControlName="name" placeholder="Your Name" 
+                 [class.is-invalid]="submitted && f['name'].errors">
+          <div class="invalid-feedback" *ngIf="submitted && f['name'].errors">
+            <span *ngIf="f['name'].errors?.['required']">Name is required</span>
+            <span *ngIf="f['name'].errors?.['minlength']">Name must be at least 2 characters</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="email" formControlName="email" placeholder="Your Email"
+                 [class.is-invalid]="submitted && f['email'].errors">
+          <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+            <span *ngIf="f['email'].errors?.['required']">Email is required</span>
+            <span *ngIf="f['email'].errors?.['email']">Please enter a valid email</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="text" formControlName="subject" placeholder="Subject"
+                 [class.is-invalid]="submitted && f['subject'].errors">
+          <div class="invalid-feedback" *ngIf="submitted && f['subject'].errors">
+            <span *ngIf="f['subject'].errors?.['required']">Subject is required</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea formControlName="message" rows="5" placeholder="Your Message"
+                    [class.is-invalid]="submitted && f['message'].errors"></textarea>
+          <div class="invalid-feedback" *ngIf="submitted && f['message'].errors">
+            <span *ngIf="f['message'].errors?.['required']">Message is required</span>
+            <span *ngIf="f['message'].errors?.['minlength']">Message must be at least 10 characters</span>
+          </div>
+        </div>
+        <div class="success-message" *ngIf="successMessage">
+          {{ successMessage }}
+        </div>
+        <div class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">Send Message</span>
+          <span *ngIf="isSubmitting">
+            <i class="fas fa-spinner fa-spin"></i> Sending...
+          </span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

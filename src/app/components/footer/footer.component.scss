@@ -1,0 +1,53 @@
+.footer {
+  background: rgba(10, 10, 20, 0.95);
+  padding: 3rem 0;
+  margin-top: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-content {
+  text-align: center;
+  color: #aaa;
+
+  p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+
+  i {
+    color: #ff4444;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+}
+
+.footer-social {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+
+  a {
+    color: #aaa;
+    font-size: 1.2rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+      color: #00d4ff;
+      transform: translateY(-3px);
+    }
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
